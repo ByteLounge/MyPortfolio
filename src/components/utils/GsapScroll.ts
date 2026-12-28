@@ -94,7 +94,7 @@ export function setCharTimeline(
         .fromTo(
           ".character-model",
           { xPercent: -18, opacity: 1 },
-          { xPercent: 0, opacity: 1, delay: 2, duration: 5, immediateRender: false },
+          { xPercent: -18, opacity: 1, delay: 2, duration: 5, immediateRender: false },
           0
         )
         .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0);
@@ -134,8 +134,8 @@ export function setCharTimeline(
       tl3
         .fromTo(
           ".character-model",
-          { yPercent: 0, xPercent: 0, opacity: 1 },
-          { yPercent: -100, xPercent: 0, opacity: 1, duration: 4, ease: "none", immediateRender: false },
+          { yPercent: 0, xPercent: -18, opacity: 1 },
+          { yPercent: -100, xPercent: -18, opacity: 1, duration: 4, ease: "none", immediateRender: false },
           0
         )
         .fromTo(".whatIDO", { y: 0 }, { y: "15%", duration: 2 }, 0)
