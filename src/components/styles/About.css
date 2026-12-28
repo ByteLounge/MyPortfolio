@@ -13,17 +13,17 @@
 }
 
 .about-me {
-  padding: 48px;
+  padding: 36px 40px;
   width: 100%;
-  max-width: 600px;
+  max-width: 640px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
   background: var(--glassBackground);
   backdrop-filter: var(--glassBlur);
   -webkit-backdrop-filter: var(--glassBlur);
   border: 1px solid var(--glassBorder);
-  border-radius: 32px;
+  border-radius: 28px;
   box-shadow: 0 10px 30px var(--shadowPrimary);
   transition: border-color 0.3s, box-shadow 0.3s;
 }
@@ -110,7 +110,8 @@
   
   .about-me {
     grid-column: 2;
-    max-width: 500px;
+    max-width: 620px;
+    width: 100%;
     margin-right: 0;
     justify-self: end;
   }
