@@ -134,8 +134,8 @@ export function setCharTimeline(
       tl3
         .fromTo(
           ".character-model",
-          { yPercent: 0, xPercent: -63, opacity: 1 },
-          { yPercent: -100, xPercent: -63, opacity: 1, duration: 4, ease: "none" },
+          { yPercent: 0, xPercent: 0, opacity: 1 },
+          { yPercent: -100, xPercent: 0, opacity: 1, duration: 4, ease: "none", immediateRender: false },
           0
         )
         .fromTo(".whatIDO", { y: 0 }, { y: "15%", duration: 2 }, 0)
