@@ -35,13 +35,23 @@ const setCharacter = (
                 const mat = mesh.material as THREE.MeshStandardMaterial | undefined;
                 if (mat && "color" in mat && mat.color) {
                   if (name.includes("hair")) {
-                    mat.color.set("#111111");
+                    mat.color.set("#1e1b18");
                   } else if (name.includes("outfit_top")) {
-                    mat.color.set("#1c1c1f"); // Sleek Minimalist Matte Obsidian Hoodie
+                    mat.color.set("#2563eb"); // Crisp Editorial Cobalt Hoodie
+                    mat.roughness = 0.72;
+                    mat.metalness = 0.08;
+                  } else if (name.includes("outfit_bottom") || name.includes("pant")) {
+                    mat.color.set("#1f2937"); // Deep Slate Trousers
+                    mat.roughness = 0.8;
+                  } else if (name.includes("shoe") || name.includes("footwear")) {
+                    mat.color.set("#e5e7eb"); // Clean Off-White Sneakers
+                    mat.roughness = 0.55;
                   } else if (name.includes("glasses")) {
-                    mat.color.set("#111111");
+                    mat.color.set("#1e293b");
+                    mat.metalness = 0.7;
+                    mat.roughness = 0.25;
                   } else if (name.includes("beard") || name.includes("facewear")) {
-                    mat.color.set("#222222");
+                    mat.color.set("#262626");
                   }
                 }
 

@@ -3,7 +3,7 @@ import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
 const setLighting = (scene: THREE.Scene) => {
-  const directionalLight = new THREE.DirectionalLight(0xffffff, 0); // Pure white
+  const directionalLight = new THREE.DirectionalLight(0xfff4e6, 0); // Warm studio key light
   directionalLight.intensity = 0;
   directionalLight.position.set(-0.47, -0.32, -1);
   directionalLight.castShadow = true;
@@ -13,7 +13,11 @@ const setLighting = (scene: THREE.Scene) => {
   directionalLight.shadow.camera.far = 50;
   scene.add(directionalLight);
 
-  const pointLight = new THREE.PointLight(0xffffff, 0, 100, 3); // Neutral white point
+  const rimLight = new THREE.DirectionalLight(0x4a90e2, 0); // Editorial blue rim light
+  rimLight.position.set(2.5, 4, -3);
+  scene.add(rimLight);
+
+  const pointLight = new THREE.PointLight(0x93c5fd, 0, 100, 3); // Soft cool screen glow
   pointLight.position.set(3, 12, 4);
   pointLight.castShadow = true;
   scene.add(pointLight);
@@ -47,7 +51,12 @@ const setLighting = (scene: THREE.Scene) => {
       ease: ease,
     });
     gsap.to(directionalLight, {
-      intensity: 3, 
+      intensity: 3.2,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(rimLight, {
+      intensity: 1.6,
       duration: duration,
       ease: ease,
     });
