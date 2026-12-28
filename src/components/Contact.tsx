@@ -3,10 +3,25 @@ import "./styles/Contact.css";
 import { PORTFOLIO } from "../data/portfolioData";
 
 const Contact = () => {
+  const firstName = PORTFOLIO.person.name.split(" ")[0];
+
   return (
-    <div className="contact-section section-container" id="contact">
+    <footer className="contact-section" id="contact">
       <div className="contact-container">
-        <h3>Contact</h3>
+        <div className="contact-top">
+          <div className="contact-heading-group">
+            <span className="contact-eyebrow">GET IN TOUCH</span>
+            <h3>
+              Let&apos;s build something{" "}
+              <span className="serif-italic">meaningful</span>
+            </h3>
+          </div>
+          <div className="contact-status">
+            <span className="availability-dot"></span>
+            <span>Open to work &amp; collaborations</span>
+          </div>
+        </div>
+
         <div className="contact-flex">
           <div className="contact-box">
             <h4>Location</h4>
@@ -22,7 +37,7 @@ const Contact = () => {
                 data-cursor="disable"
                 className="contact-social"
               >
-                Github <MdArrowOutward />
+                GitHub <MdArrowOutward />
               </a>
               <a
                 href={PORTFOLIO.links.linkedin}
@@ -31,7 +46,7 @@ const Contact = () => {
                 data-cursor="disable"
                 className="contact-social"
               >
-                Linkedin <MdArrowOutward />
+                LinkedIn <MdArrowOutward />
               </a>
               <a
                 href={PORTFOLIO.links.instagram}
@@ -53,14 +68,20 @@ const Contact = () => {
               </a>
             </div>
           </div>
-          <div className="contact-box">
+          <div className="contact-box contact-copy">
             <h5>
-              <MdCopyright /> {new Date().getFullYear()}
+              <MdCopyright /> {new Date().getFullYear()} {PORTFOLIO.person.name}
             </h5>
           </div>
         </div>
+
+        {/* Oversized Architectural Name (inspired by trushaneogi.com) */}
+        <div className="footer-wordmark" aria-hidden="true">
+          {firstName}
+          <span className="serif-italic">.</span>
+        </div>
       </div>
-    </div>
+    </footer>
   );
 };
 

@@ -14,23 +14,17 @@ const Navbar = () => {
   const { isLoading } = useLoading();
   const isFirstRender = useRef(true);
   
-  // Theme & Menu states
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  // Theme & Menu states (default light to match editorial canvas)
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
-  // Initialize theme from localstorage or system preference
+  // Initialize theme from localstorage or default to light
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-      document.documentElement.setAttribute("data-theme", savedTheme);
-    } else {
-      const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-      const defaultTheme = prefersLight ? "light" : "dark";
-      setTheme(defaultTheme);
-      document.documentElement.setAttribute("data-theme", defaultTheme);
-    }
+    const defaultTheme = savedTheme || "light";
+    setTheme(defaultTheme);
+    document.documentElement.setAttribute("data-theme", defaultTheme);
   }, []);
 
   // Handle Theme Change
