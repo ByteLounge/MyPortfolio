@@ -76,7 +76,7 @@ export const PORTFOLIO = {
       description: 'Enterprise customer support ticketing ecosystem with automated triage, sentiment monitoring, and LLM-powered resolution benchmarks.',
       tools: 'JavaScript, FastAPI, React, Supabase, LLM',
       link: 'https://github.com/ByteLounge/SupportSenseAI',
-      image: '/images/inventory.png'
+      image: '/images/proj-supportsense.svg'
     },
     {
       title: 'SAR Crop Intelligence',
@@ -84,7 +84,7 @@ export const PORTFOLIO = {
       description: 'Multi-temporal X-band SAR pipeline for crop mapping and cultivated area estimation using machine learning and feature engineering.',
       tools: 'Python, Machine Learning, Geospatial, SAR',
       link: 'https://github.com/ByteLounge/sar-crop-intelligence',
-      image: '/images/nids.png'
+      image: '/images/proj-sar-crop.svg'
     },
     {
       title: 'NavGOX',
@@ -92,7 +92,7 @@ export const PORTFOLIO = {
       description: 'Modern navigation and web platform built with TypeScript for fast, clean user experiences.',
       tools: 'TypeScript, React, Web',
       link: 'https://github.com/ByteLounge/NavGOX',
-      image: '/images/hyperlocal.png'
+      image: '/images/proj-navgox.svg'
     },
     {
       title: 'QS Lead Intelligence',
@@ -100,7 +100,7 @@ export const PORTFOLIO = {
       description: 'Lead intelligence and workflow automation dashboard engineered in TypeScript.',
       tools: 'TypeScript, Automation, Analytics',
       link: 'https://github.com/ByteLounge/QS-Lead-Intelligence',
-      image: '/images/sneaker.png'
+      image: '/images/proj-qs-lead.svg'
     },
     {
       title: 'Sneaker AI',
@@ -108,7 +108,7 @@ export const PORTFOLIO = {
       description: 'Deep learning sneaker classification and recommendation web application built with TensorFlow and Flask.',
       tools: 'Python, TensorFlow, Keras, Flask',
       link: 'https://github.com/ByteLounge/SneakerAI',
-      image: '/images/sneaker.png'
+      image: '/images/proj-sneaker-ai.svg'
     },
     {
       title: 'NIDS',
@@ -116,7 +116,7 @@ export const PORTFOLIO = {
       description: 'Real-time Network Intrusion Detection System combining packet sniffing with machine learning classification.',
       tools: 'Python, Scapy, Machine Learning',
       link: 'https://github.com/ByteLounge/Network-Intrusion-Detection-System',
-      image: '/images/nids.png'
+      image: '/images/proj-nids.svg'
     }
   ]
 };

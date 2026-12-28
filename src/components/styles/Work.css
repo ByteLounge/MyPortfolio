@@ -226,7 +226,7 @@
   gap: 10px;
   padding: 14px 28px;
   border-radius: 999px;
-  border: 1px solid var(--glassBorderHover);
+  border: 1px solid var(--textPrimary);
   background: var(--textPrimary);
   color: var(--backgroundColor);
   font-size: 0.9rem;
@@ -234,10 +234,21 @@
   transition: var(--transition-fast);
 }
 
+.work-more a span,
+.work-more a svg {
+  color: var(--backgroundColor);
+  transition: color 0.25s ease, transform 0.35s ease;
+}
+
 .work-more a:hover {
   background: transparent;
   color: var(--textPrimary);
   transform: translateY(-2px);
+}
+
+.work-more a:hover span,
+.work-more a:hover svg {
+  color: var(--textPrimary);
 }
 
 .view-more-arrow {
