@@ -1,4 +1,3 @@
-import Marquee from "react-fast-marquee";
 import "./styles/TechMarquee.css";
 
 const ITEMS = [
@@ -15,14 +14,14 @@ const ITEMS = [
 const TechMarquee = () => {
   return (
     <div className="tech-marquee-wrap" aria-hidden="true">
-      <Marquee speed={42} gradient={false} pauseOnHover>
-        {ITEMS.map((item, idx) => (
+      <div className="tech-marquee-track">
+        {[...ITEMS, ...ITEMS].map((item, idx) => (
           <div className="tech-marquee-item" key={idx}>
             <span>{item}</span>
             <span className="tech-marquee-dot" />
           </div>
         ))}
-      </Marquee>
+      </div>
     </div>
   );
 };

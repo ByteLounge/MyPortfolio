@@ -5,6 +5,26 @@
   border-bottom: 1px solid var(--glassBorder);
   background-color: var(--backgroundColor);
   overflow: hidden;
+  display: flex;
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: techMarqueeScroll 28s linear infinite;
+}
+
+.tech-marquee-wrap:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes techMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .tech-marquee-item {
