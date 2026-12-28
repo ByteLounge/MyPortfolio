@@ -3,7 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
-import { FiSun, FiMoon, FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiX } from "react-icons/fi";
 import "./styles/Navbar.css";
 import { useLoading } from "../context/loadingContext";
 import { initialFX } from "./utils/initialFX";
@@ -14,26 +14,22 @@ const Navbar = () => {
   const { isLoading } = useLoading();
   const isFirstRender = useRef(true);
   
-  // Theme & Menu states (default light to match editorial canvas)
-  const [theme, setTheme] = useState<"dark" | "light">("light");
+  // Menu & active section states
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
-  // Initialize theme from localstorage or default to light
+  // Follow device's default color scheme automatically
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
-    const defaultTheme = savedTheme || "light";
-    setTheme(defaultTheme);
-    document.documentElement.setAttribute("data-theme", defaultTheme);
-  }, []);
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const applyTheme = (isDark: boolean) => {
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    };
+    applyTheme(mediaQuery.matches);
 
-  // Handle Theme Change
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    document.documentElement.setAttribute("data-theme", nextTheme);
-    localStorage.setItem("theme", nextTheme);
-  };
+    const handleChange = (e: MediaQueryListEvent) => applyTheme(e.matches);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
 
   // Section highlight observer
   useEffect(() => {
@@ -135,16 +131,6 @@ const Navbar = () => {
         </nav>
 
         <div className="navbar-actions">
-          {/* Theme switcher toggle */}
-          <button 
-            className="theme-toggle" 
-            onClick={toggleTheme} 
-            aria-label="Toggle dark/light theme"
-            data-cursor="disable"
-          >
-            {theme === "dark" ? <FiSun /> : <FiMoon />}
-          </button>
-
           {/* Hamburger toggle button */}
           <button 
             className="mobile-menu-toggle" 
