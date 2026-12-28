@@ -7,6 +7,8 @@
   overflow: hidden;
   display: flex;
   align-items: center;
+  background-image: radial-gradient(var(--glassBorder) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .landing-container {

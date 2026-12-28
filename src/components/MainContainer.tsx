@@ -10,6 +10,7 @@ import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
 import TechStack from "./TechStack";
+import TechMarquee from "./TechMarquee";
 import SmoothScroll from "./SmoothScroll";
 
 const MainContainer = ({ children }: PropsWithChildren) => {
@@ -39,6 +40,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       <div className="sections-wrapper">
         <Landing>{!isDesktopView && children}</Landing>
         <About />
+        <TechMarquee />
         <WhatIDo />
         <Career />
         <Work />
