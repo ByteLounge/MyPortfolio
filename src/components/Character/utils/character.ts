@@ -28,59 +28,54 @@ const setCharacter = (
             URL.revokeObjectURL(blobUrl);
             const character = gltf.scene;
             await renderer.compileAsync(character, camera, scene);
+
             character.traverse((child: THREE.Object3D) => {
               if ((child as THREE.Mesh).isMesh) {
                 const mesh = child as THREE.Mesh;
-                const name = child.name.toLowerCase();
-                const mat = mesh.material as THREE.MeshStandardMaterial | undefined;
-                if (mat && "color" in mat && mat.color) {
-                  const matName = (mat.name || "").toLowerCase();
-                  const key = `${name} ${matName}`;
-                  if (key.includes("hair")) {
+                const name = child.name;
+                const baseMat = mesh.material as THREE.MeshStandardMaterial | undefined;
+
+                if (baseMat && "color" in baseMat && baseMat.color) {
+                  // Clone shared material so each body part gets its own color
+                  const mat = baseMat.clone();
+
+                  if (name === "BODY.SHIRT") {
                     mat.map = null;
-                    mat.color.set("#1e1b18");
-                    mat.needsUpdate = true;
-                  } else if (
-                    key.includes("outfit_top") ||
-                    key.includes("shirt") ||
-                    key.includes("hoodie") ||
-                    key.includes("jacket") ||
-                    key.includes("torso")
-                  ) {
-                    mat.map = null;
-                    mat.color.set("#2563eb"); // Crisp Editorial Cobalt Hoodie
+                    mat.color.set("#2563eb"); // Cobalt Blue Hoodie/Shirt
                     mat.roughness = 0.72;
-                    mat.metalness = 0.08;
+                    mat.metalness = 0.05;
                     mat.needsUpdate = true;
-                  } else if (
-                    key.includes("outfit_bottom") ||
-                    key.includes("pant") ||
-                    key.includes("jean") ||
-                    key.includes("trouser")
-                  ) {
+                    mesh.material = mat;
+                  } else if (name === "Pant") {
                     mat.map = null;
-                    mat.color.set("#1f2937"); // Deep Slate Trousers
+                    mat.color.set("#1f2937"); // Deep Slate Pants
                     mat.roughness = 0.8;
                     mat.needsUpdate = true;
-                  } else if (
-                    key.includes("shoe") ||
-                    key.includes("footwear") ||
-                    key.includes("sneaker")
-                  ) {
+                    mesh.material = mat;
+                  } else if (name === "Shoe") {
                     mat.map = null;
                     mat.color.set("#e5e7eb"); // Clean Off-White Sneakers
                     mat.roughness = 0.55;
                     mat.needsUpdate = true;
-                  } else if (key.includes("glasses") || key.includes("frame")) {
+                    mesh.material = mat;
+                  } else if (name === "Sole") {
                     mat.map = null;
-                    mat.color.set("#1e293b");
-                    mat.metalness = 0.7;
-                    mat.roughness = 0.25;
+                    mat.color.set("#4a90e2"); // Editorial Blue Soles
+                    mat.roughness = 0.6;
                     mat.needsUpdate = true;
-                  } else if (key.includes("beard") || key.includes("facewear")) {
+                    mesh.material = mat;
+                  } else if (name === "hair" || name === "Eyebrow") {
                     mat.map = null;
-                    mat.color.set("#262626");
+                    mat.color.set("#2b1e16"); // Warm Espresso Hair
+                    mat.roughness = 0.85;
                     mat.needsUpdate = true;
+                    mesh.material = mat;
+                  } else if (name === "Hand" || name === "Neck" || name === "Ear.001") {
+                    mat.map = null;
+                    mat.color.set("#d9a784"); // Natural Warm Skin Tone
+                    mat.roughness = 0.65;
+                    mat.needsUpdate = true;
+                    mesh.material = mat;
                   }
                 }
 
