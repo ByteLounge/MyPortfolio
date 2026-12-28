@@ -76,11 +76,11 @@ export function setCharTimeline(
   const neckBone = character?.getObjectByName("spine005");
   if (window.innerWidth > 1024) {
     if (character) {
-      gsap.set(".character-model", { xPercent: 0, x: 0, opacity: 1 });
+      gsap.set(".character-model", { xPercent: 15, x: 0, opacity: 1 });
       tl1
         .fromTo(character.rotation, { y: 0 }, { y: 0.7, duration: 1 }, 0)
         .to(camera.position, { z: 22 }, 0)
-        .fromTo(".character-model", { xPercent: 0 }, { xPercent: -22, duration: 1 }, 0)
+        .fromTo(".character-model", { xPercent: 15 }, { xPercent: -18, duration: 1 }, 0)
         .to(".landing-container", { opacity: 0, duration: 0.4 }, 0)
         .to(".landing-container", { y: "40%", duration: 0.8 }, 0);
 
@@ -93,8 +93,8 @@ export function setCharTimeline(
         .to(".about-section", { opacity: 0, delay: 3, duration: 2 }, 0)
         .fromTo(
           ".character-model",
-          { xPercent: -22, opacity: 1 },
-          { xPercent: -10, opacity: 1, delay: 2, duration: 5, immediateRender: false },
+          { xPercent: -18, opacity: 1 },
+          { xPercent: 0, opacity: 1, delay: 2, duration: 5, immediateRender: false },
           0
         )
         .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0);
