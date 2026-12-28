@@ -14,10 +14,13 @@ const setLighting = (scene: THREE.Scene) => {
   scene.add(directionalLight);
 
   const rimLight = new THREE.DirectionalLight(0x4a90e2, 0); // Editorial blue rim light
-  rimLight.position.set(2.5, 4, -3);
+  rimLight.position.set(3.5, 5, -2.5);
   scene.add(rimLight);
 
-  const pointLight = new THREE.PointLight(0x93c5fd, 0, 100, 3); // Soft cool screen glow
+  const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0); // Vibrant blue/slate ambient fill
+  scene.add(hemiLight);
+
+  const pointLight = new THREE.PointLight(0x60a5fa, 0, 100, 3); // Soft cool screen glow
   pointLight.position.set(3, 12, 4);
   pointLight.castShadow = true;
   scene.add(pointLight);
@@ -56,7 +59,12 @@ const setLighting = (scene: THREE.Scene) => {
       ease: ease,
     });
     gsap.to(rimLight, {
-      intensity: 1.6,
+      intensity: 3.4,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(hemiLight, {
+      intensity: 1.4,
       duration: duration,
       ease: ease,
     });
