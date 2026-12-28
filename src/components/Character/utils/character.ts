@@ -70,7 +70,15 @@ const setCharacter = (
                     mat.roughness = 0.85;
                     mat.needsUpdate = true;
                     mesh.material = mat;
-                  } else if (name.includes("hand") || name.includes("neck") || name.includes("ear")) {
+                  } else if (
+                    name.includes("hand") ||
+                    name.includes("neck") ||
+                    name.includes("ear") ||
+                    name.includes("face") ||
+                    name.includes("head") ||
+                    name.includes("plane007") ||
+                    name.includes("plane.007")
+                  ) {
                     mat.map = null;
                     mat.color.set("#d9a784"); // Natural Warm Skin Tone
                     mat.roughness = 0.65;
