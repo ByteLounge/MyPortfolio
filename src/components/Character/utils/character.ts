@@ -95,9 +95,9 @@ const setCharacter = (
                     name.includes("plane.004")
                   ) {
                     mat.map = null;
-                    mat.color.set("#141414"); // Matte Black Stands & Legs
-                    mat.roughness = 0.5;
-                    mat.metalness = 0.35;
+                    mat.color.set("#3e2723"); // Dark Brown Stands & Legs
+                    mat.roughness = 0.65;
+                    mat.metalness = 0.1;
                     mat.needsUpdate = true;
                     mesh.material = mat;
                   } else if (
