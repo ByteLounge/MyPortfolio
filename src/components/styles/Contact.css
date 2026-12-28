@@ -68,6 +68,10 @@
   color: var(--darkSurfaceText);
 }
 
+.contact-status span:last-child {
+  color: var(--darkSurfaceText);
+}
+
 .contact-flex {
   display: grid;
   grid-template-columns: auto 1fr auto;
