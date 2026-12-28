@@ -18,8 +18,16 @@ const Career = () => {
               <div className="career-info-in">
                 <div className="career-role">
                   <h4>{exp.title}</h4>
+                  <span className="career-date-pill">{exp.dates}</span>
                 </div>
-                <h3>{exp.dates}</h3>
+                {exp.logo && (
+                  <img
+                    src={exp.logo}
+                    alt={`${exp.company} logo`}
+                    className="career-company-logo"
+                    loading="lazy"
+                  />
+                )}
               </div>
               <p>{exp.description}</p>
             </div>

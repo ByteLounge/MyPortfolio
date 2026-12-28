@@ -133,6 +133,12 @@
   width: 100%;
 }
 
+.career-role {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .career-role h4 {
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 1.8vw, 1.4rem);
@@ -140,6 +146,34 @@
   letter-spacing: -0.02em;
   font-weight: 500;
   color: var(--darkSurfaceText);
+}
+
+.career-date-pill {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--darkSurfaceMuted);
+  width: fit-content;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--darkSurfaceBorder);
+}
+
+.career-company-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.career-info-box:hover .career-company-logo {
+  transform: scale(1.06);
 }
 
 .career-info h3 {
