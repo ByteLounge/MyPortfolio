@@ -85,14 +85,30 @@ const setCharacter = (
                     mat.needsUpdate = true;
                     mesh.material = mat;
                   } else if (
+                    name.includes("leg") ||
+                    name.includes("stand") ||
+                    name.includes("base") ||
+                    name.includes("frame") ||
+                    name.includes("plane003") ||
+                    name.includes("plane.003") ||
+                    name.includes("plane004") ||
+                    name.includes("plane.004")
+                  ) {
+                    mat.map = null;
+                    mat.color.set("#141414"); // Matte Black Stands & Legs
+                    mat.roughness = 0.5;
+                    mat.metalness = 0.35;
+                    mat.needsUpdate = true;
+                    mesh.material = mat;
+                  } else if (
                     name.includes("chair") ||
                     name === "cube002" ||
                     name === "cube.002"
                   ) {
                     mat.map = null;
-                    mat.color.set("#1e293b"); // Deep Slate Charcoal Chair
-                    mat.roughness = 0.65;
-                    mat.metalness = 0.15;
+                    mat.color.set("#c89b6e"); // Light Brown Chair
+                    mat.roughness = 0.72;
+                    mat.metalness = 0.05;
                     mat.needsUpdate = true;
                     mesh.material = mat;
                   } else if (
@@ -103,8 +119,9 @@ const setCharacter = (
                     name.includes("plane.002")
                   ) {
                     mat.map = null;
-                    mat.color.set("#3b2f2f"); // Warm Dark Walnut Table
-                    mat.roughness = 0.78;
+                    mat.color.set("#c89b6e"); // Light Brown Table
+                    mat.roughness = 0.72;
+                    mat.metalness = 0.05;
                     mat.needsUpdate = true;
                     mesh.material = mat;
                   } else if (name.includes("keys")) {
