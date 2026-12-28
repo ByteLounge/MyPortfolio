@@ -106,9 +106,9 @@ const setCharacter = (
                     name === "cube.002"
                   ) {
                     mat.map = null;
-                    mat.color.set("#c89b6e"); // Light Brown Chair
-                    mat.roughness = 0.72;
-                    mat.metalness = 0.05;
+                    mat.color.set("#3e2723"); // Dark Brown Chair (seat & legs are one mesh)
+                    mat.roughness = 0.65;
+                    mat.metalness = 0.1;
                     mat.needsUpdate = true;
                     mesh.material = mat;
                   } else if (
