@@ -71,25 +71,52 @@ export const PORTFOLIO = {
   ],
   projects: [
     {
+      title: 'SupportSense AI',
+      category: 'Enterprise AI',
+      description: 'Enterprise customer support ticketing ecosystem with automated triage, sentiment monitoring, and LLM-powered resolution benchmarks.',
+      tools: 'JavaScript, FastAPI, React, Supabase, LLM',
+      link: 'https://github.com/ByteLounge/SupportSenseAI',
+      image: '/images/inventory.png'
+    },
+    {
+      title: 'SAR Crop Intelligence',
+      category: 'Machine Learning & Geospatial',
+      description: 'Multi-temporal X-band SAR pipeline for crop mapping and cultivated area estimation using machine learning and feature engineering.',
+      tools: 'Python, Machine Learning, Geospatial, SAR',
+      link: 'https://github.com/ByteLounge/sar-crop-intelligence',
+      image: '/images/nids.png'
+    },
+    {
+      title: 'NavGOX',
+      category: 'Full-Stack Application',
+      description: 'Modern navigation and web platform built with TypeScript for fast, clean user experiences.',
+      tools: 'TypeScript, React, Web',
+      link: 'https://github.com/ByteLounge/NavGOX',
+      image: '/images/hyperlocal.png'
+    },
+    {
+      title: 'QS Lead Intelligence',
+      category: 'AI & Automation',
+      description: 'Lead intelligence and workflow automation dashboard engineered in TypeScript.',
+      tools: 'TypeScript, Automation, Analytics',
+      link: 'https://github.com/ByteLounge/QS-Lead-Intelligence',
+      image: '/images/sneaker.png'
+    },
+    {
       title: 'Sneaker AI',
       category: 'Artificial Intelligence',
+      description: 'Deep learning sneaker classification and recommendation web application built with TensorFlow and Flask.',
       tools: 'Python, TensorFlow, Keras, Flask',
       link: 'https://github.com/ByteLounge/SneakerAI',
       image: '/images/sneaker.png'
     },
     {
-      title: 'NIDS (Network Intrusion Detection System)',
+      title: 'NIDS',
       category: 'Cybersecurity',
+      description: 'Real-time Network Intrusion Detection System combining packet sniffing with machine learning classification.',
       tools: 'Python, Scapy, Machine Learning',
       link: 'https://github.com/ByteLounge/Network-Intrusion-Detection-System',
       image: '/images/nids.png'
-    },
-    {
-      title: 'Hyperlocal Air Intelligence',
-      category: 'Mobile Development',
-      tools: 'React Native, Android',
-      link: 'https://github.com/ByteLounge/Hyperlocal-Air-Intelligence',
-      image: '/images/hyperlocal.png'
     }
   ]
 };
