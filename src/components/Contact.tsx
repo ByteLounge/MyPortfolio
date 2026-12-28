@@ -66,6 +66,15 @@ const Contact = () => {
               >
                 Blogspot <MdArrowOutward />
               </a>
+              <a
+                href={PORTFOLIO.links.queenstownLabs}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="disable"
+                className="contact-social"
+              >
+                Queenstown Labs <MdArrowOutward />
+              </a>
             </div>
           </div>
           <div className="contact-box contact-copy">

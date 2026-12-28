@@ -16,6 +16,7 @@ export const PORTFOLIO = {
     github: 'https://github.com/ByteLounge',
     instagram: 'https://www.instagram.com/sanikopyash/',
     blogspot: 'https://adreamersbook.blogspot.com',
+    queenstownLabs: 'https://queenstown-labs-web.vercel.app',
   },
   urls: {
     cvDownload: 'https://drive.google.com/file/d/1NBCYPqYYMLwxNA6lS90p-EuNiqXYeGP8/view?usp=drive_link',
