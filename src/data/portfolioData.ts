@@ -52,7 +52,7 @@ export const PORTFOLIO = {
     {
       dates: 'Aug 2026 - Sep 2026',
       title: 'Web Development & AI Automation Intern - Fluxatic Global',
-      logo: '/images/fluxatic-global.jpg',
+      logo: '/images/fluxatic-global.png',
       company: 'Fluxatic Global',
       description:
         'Contributed to web development and AI-automation workflows, delivering client-facing digital solutions across UI/UX implementation, full-stack integration, and automated business processes.',
@@ -76,7 +76,7 @@ export const PORTFOLIO = {
     {
       dates: 'Jul 2024 - Aug 2024',
       title: 'QC Inspector - FIRST TECH CHALLENGE (FTC)',
-      logo: '/images/ftc.jpg',
+      logo: '/images/ftc.png',
       company: 'FIRST Tech Challenge',
       description:
         'Served as a Robot Inspector ensuring compliance with official FTC rules and safety guidelines. Inspected participant robots, verified legal components, and worked with event officials to uphold safety and integrity.',
