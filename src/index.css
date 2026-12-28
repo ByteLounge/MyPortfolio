@@ -236,6 +236,44 @@ a:hover {
   }
 }
 
+/* ReactBits-inspired subtle shiny shimmer animation */
+@keyframes shinySweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.status-pill span:last-child {
+  background: linear-gradient(
+    90deg,
+    var(--textPrimary) 0%,
+    var(--textPrimary) 40%,
+    var(--accentColor) 50%,
+    var(--textPrimary) 60%,
+    var(--textPrimary) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shinySweep 4.5s linear infinite;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Responsive adjustments */
 @media screen and (min-width: 768px) {
   :root {
