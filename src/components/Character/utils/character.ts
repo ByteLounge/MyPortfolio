@@ -84,6 +84,35 @@ const setCharacter = (
                     mat.roughness = 0.65;
                     mat.needsUpdate = true;
                     mesh.material = mat;
+                  } else if (
+                    name.includes("chair") ||
+                    name === "cube002" ||
+                    name === "cube.002"
+                  ) {
+                    mat.map = null;
+                    mat.color.set("#1e293b"); // Deep Slate Charcoal Chair
+                    mat.roughness = 0.65;
+                    mat.metalness = 0.15;
+                    mat.needsUpdate = true;
+                    mesh.material = mat;
+                  } else if (
+                    name.includes("table") ||
+                    name.includes("desk") ||
+                    name === "plane" ||
+                    name.includes("plane002") ||
+                    name.includes("plane.002")
+                  ) {
+                    mat.map = null;
+                    mat.color.set("#3b2f2f"); // Warm Dark Walnut Table
+                    mat.roughness = 0.78;
+                    mat.needsUpdate = true;
+                    mesh.material = mat;
+                  } else if (name.includes("keys")) {
+                    mat.map = null;
+                    mat.color.set("#18181b"); // Matte Obsidian Keys
+                    mat.roughness = 0.5;
+                    mat.needsUpdate = true;
+                    mesh.material = mat;
                   }
                 }
 
