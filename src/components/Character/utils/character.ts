@@ -32,45 +32,45 @@ const setCharacter = (
             character.traverse((child: THREE.Object3D) => {
               if ((child as THREE.Mesh).isMesh) {
                 const mesh = child as THREE.Mesh;
-                const name = child.name;
+                const name = child.name.toLowerCase();
                 const baseMat = mesh.material as THREE.MeshStandardMaterial | undefined;
 
                 if (baseMat && "color" in baseMat && baseMat.color) {
                   // Clone shared material so each body part gets its own color
                   const mat = baseMat.clone();
 
-                  if (name === "BODY.SHIRT") {
+                  if (name.includes("shirt")) {
                     mat.map = null;
                     mat.color.set("#2563eb"); // Cobalt Blue Hoodie/Shirt
                     mat.roughness = 0.72;
                     mat.metalness = 0.05;
                     mat.needsUpdate = true;
                     mesh.material = mat;
-                  } else if (name === "Pant") {
+                  } else if (name.includes("pant")) {
                     mat.map = null;
                     mat.color.set("#1f2937"); // Deep Slate Pants
                     mat.roughness = 0.8;
                     mat.needsUpdate = true;
                     mesh.material = mat;
-                  } else if (name === "Shoe") {
+                  } else if (name.includes("shoe")) {
                     mat.map = null;
                     mat.color.set("#e5e7eb"); // Clean Off-White Sneakers
                     mat.roughness = 0.55;
                     mat.needsUpdate = true;
                     mesh.material = mat;
-                  } else if (name === "Sole") {
+                  } else if (name.includes("sole")) {
                     mat.map = null;
                     mat.color.set("#4a90e2"); // Editorial Blue Soles
                     mat.roughness = 0.6;
                     mat.needsUpdate = true;
                     mesh.material = mat;
-                  } else if (name === "hair" || name === "Eyebrow") {
+                  } else if (name.includes("hair") || name.includes("eyebrow")) {
                     mat.map = null;
                     mat.color.set("#2b1e16"); // Warm Espresso Hair
                     mat.roughness = 0.85;
                     mat.needsUpdate = true;
                     mesh.material = mat;
-                  } else if (name === "Hand" || name === "Neck" || name === "Ear.001") {
+                  } else if (name.includes("hand") || name.includes("neck") || name.includes("ear")) {
                     mat.map = null;
                     mat.color.set("#d9a784"); // Natural Warm Skin Tone
                     mat.roughness = 0.65;
