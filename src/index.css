@@ -11,9 +11,9 @@
   --transition-fast: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* Light Theme (Default) - Crisp Editorial Palette */
-  --backgroundColor: #ffffff;
-  --sectionBackground: #f7f7f5;
+  /* Light Theme (Default) - Soft Warm Editorial Off-White */
+  --backgroundColor: #f2f1ed;
+  --sectionBackground: #e8e6e0;
   --darkSurface: #1a1a1a;
   --darkSurfaceText: #f5f5f5;
   --darkSurfaceMuted: #9a9a9a;
@@ -26,7 +26,7 @@
   --textMuted: #888888;
 
   /* Minimal Glass / Hairline Surfaces (Light) */
-  --glassBackground: rgba(255, 255, 255, 0.86);
+  --glassBackground: rgba(248, 247, 243, 0.88);
   --glassBorder: rgba(21, 21, 21, 0.1);
   --glassBorderHover: rgba(21, 21, 21, 0.24);
   --glassBlur: blur(18px);
